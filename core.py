@@ -146,7 +146,44 @@ def dp_select(items, capacity):
     Return (chosen_ids, total_value, total_weight). chosen_ids in the same order
     as the items list. Target: O(n * capacity) time.
     """
-    raise NotImplementedError("Part 5: dp_select")
+    n = len(items)
+    best = []
+    for i in range(n + 1):
+        row = []
+        for c in range(capacity + 1):
+            row.append(0)
+        best.append(row)
+
+    for i in range(1, n + 1):
+        weight = items[i - 1]["weight"]
+        value = items[i - 1]["value"]
+
+        for c in range(capacity + 1):
+            # Option 1: Skip the item
+            best[i][c] = best[i - 1][c]
+            # Option 2: Take the item if it fits
+            if weight <= c:
+                take_value = best[i - 1][c - weight] + value
+                if take_value > best[i][c]:
+                    best[i][c] = take_value
+
+    # Find which items were selected
+    chosen_ids = []
+    total_weight = 0
+    total_value = best[n][capacity]
+    c = capacity
+
+    for i in range(n, 0, -1):
+        if best[i][c] != best[i - 1][c]:
+            item = items[i - 1]
+            chosen_ids.append(item["id"])
+            total_weight += item["weight"]
+            c -= item["weight"]
+
+    # Reverse the IDs to match the original items list order
+    chosen_ids.reverse()
+
+    return chosen_ids, total_value, total_weight
 
 
 # =====================================================================
