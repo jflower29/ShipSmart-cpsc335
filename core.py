@@ -116,6 +116,21 @@ def merge_sort(items, key=lambda x: x):
 
 
 def lower_bound(sorted_items, target, key=lambda x: x):
+    lo = 0
+    hi = len(sorted_items)
+
+    while lo < hi:
+
+        mid = (lo + hi) // 2
+
+        if key(sorted_items[mid]) < target:
+            lo = mid + 1
+
+        else:
+            hi = mid
+
+    return lo
+
     """Binary search on a list already sorted by key.
 
     Return the FIRST index i where key(sorted_items[i]) >= target.
