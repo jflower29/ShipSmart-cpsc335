@@ -128,7 +128,21 @@ def greedy_select(items, capacity):
     Return (chosen_ids, total_value, total_weight), chosen_ids in the order taken.
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 4: greedy_select")
+    def get_ratio(item):
+        return -(item["value"] / item["weight"])
+    ordered = merge_sort(items, key=get_ratio)
+    chosen_ids = []
+    total_value = 0
+    total_weight = 0
+
+    for item in ordered:
+        weight = item["weight"]
+        value = item["value"]
+        if total_weight + weight <= capacity:
+            chosen_ids.append(item["id"])
+            total_weight += weight
+            total_value += value
+    return chosen_ids, total_value, total_weight
 
 
 # =====================================================================
