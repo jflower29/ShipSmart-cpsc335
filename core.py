@@ -33,6 +33,20 @@ import time
 # PART 1 - Hash table lookup                              (Weeks 2, 11)
 # =====================================================================
 def build_index(records, key):
+    index = {}
+    duplicates = []
+
+    for record in records:
+        value = record[key]
+
+        if value in index:
+            if value not in duplicates:
+                duplicates.append(value)
+        else:
+            index[value] = record
+
+    return index, duplicates
+
     """Index records by record[key] and find duplicate keys.
 
     records : list of dicts, e.g. [{"id": "A", ...}, {"id": "B", ...}]
