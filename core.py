@@ -66,6 +66,43 @@ def build_index(records, key):
 # PART 2 - Merge sort and binary search                        (Week 4)
 # =====================================================================
 def merge_sort(items, key=lambda x: x):
+    if len(items) <= 1:
+        return list(items)
+
+    # Step 2: Divide the list into two halves.
+    middle = len(items) // 2
+
+    left = merge_sort(items[:middle], key)
+    right = merge_sort(items[middle:], key)
+
+    # Step 3: Merge the two sorted halves.
+    merged = []
+
+    first = 0
+    second = 0
+
+    while first < len(left) and second < len(right):
+
+        if key(left[first]) <= key(right[second]):
+            merged.append(left[first])
+            first += 1
+
+        else:
+            merged.append(right[second])
+            second += 1
+
+    # Add any remaining items from the left half.
+    while first < len(left):
+        merged.append(left[first])
+        first += 1
+
+    # Add any remaining items from the right half.
+    while second < len(right):
+        merged.append(right[second])
+        second += 1
+
+    return merged
+
     """Return a NEW list with the items sorted by key(item), smallest first.
 
     Must be STABLE: items with equal keys keep their original order.
