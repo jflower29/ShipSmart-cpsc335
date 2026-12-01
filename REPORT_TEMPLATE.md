@@ -34,8 +34,8 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 
 ## 5. Doubling test (Speed report tab)
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
-- What ratio do you see when n doubles?
-- Does it match your Big-O? If not, why might that be?
+- What ratio do you see when n doubles? The execution time for merge sort changes when the input size doubling every time, the lower bound stays around the same time because it only adds one extra binary search step
+- Does it match your Big-O? If not, why might that be? The result do somewhat match. Merge sort should almost double every time the input size double and lower bound should slightly increase because of O(log n).
 
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
