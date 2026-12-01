@@ -4,8 +4,8 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 
 ## 1. Team and project
 - Project option: GridRestore / ShipSmart / BloodLink
-- Student A (Parts 1, 2, 3, 7):
-- Student B (Parts 4, 5, 6):
+- Student A (Parts 1, 2, 3, 7): Jorge Flores
+- Student B (Parts 4, 5, 6): Aidan Barry
 - Why we chose this project (2-3 sentences):
 
 ## 2. Links
@@ -49,3 +49,6 @@ Two limitations of your app or of the simulated data.
 
 ## 9. Contributions
 Each student writes 2-3 sentences on what they built and tested.
+Jorge: 
+
+Aidan: For Part 4, I implemented a greedy algorithm that selects items based on their value to weight ratio while making sure the total weight doesn't exceed the capacity. On Part 5, I added dynamic programming to find the combination of items with the highest possible total value. Finally on Part 6, I used BFS to find reachable nodes, Dijkstra's algorithm to find the shortest paths, and Kruskal's algorithm to find the minimum spanning tree. I tested these algorithms using sample inputs and checked that their outputs matched the results.
