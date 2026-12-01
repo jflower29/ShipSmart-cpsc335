@@ -163,15 +163,88 @@ class MinHeap:
         return len(self._a)
 
     def push(self, priority, item):
+                # Create an entry
+        entry = (priority, self._count, item)
+        self._count += 1
+
+        # Add the entry to the end
+        self._a.append(entry)
+
+        # Start at the last position
+        child = len(self._a) - 1
+
+        # Move the entry upward if needed
+        while child > 0:
+            parent = (child - 1) // 2
+
+            if self._a[child][:2] < self._a[parent][:2]:
+                self._a[child], self._a[parent] = (
+                    self._a[parent],
+                    self._a[child]
+                )
+                child = parent
+            else:
+                break
+
         """Add an item. Append at the end, then 'bubble up'. O(log n)."""
         raise NotImplementedError("Part 3: MinHeap.push")
 
     def peek(self):
+        if len(self._a) == 0:
+            raise IndexError("Heap is empty")
+
+        return (self._a[0][0], self._a[0][2])
+
         """Return (priority, item) with the smallest priority without removing it.
         Raise IndexError if the heap is empty. O(1)."""
         raise NotImplementedError("Part 3: MinHeap.peek")
 
     def pop(self):
+        if len(self._a) == 0:
+            raise IndexError("Heap is empty")
+
+        # Save the smallest item
+        smallest = self._a[0]
+
+        # Remove the last item
+        last = self._a.pop()
+
+        # If items remain, move the last item to the top
+        if len(self._a) > 0:
+            self._a[0] = last
+
+            parent = 0
+
+            # Move the top entry downward
+            while True:
+                left = 2 * parent + 1
+                right = 2 * parent + 2
+                smallest_child = parent
+
+                # Check the left child
+                if left < len(self._a):
+                    if self._a[left][:2] < self._a[smallest_child][:2]:
+                        smallest_child = left
+
+                # Check the right child
+                if right < len(self._a):
+                    if self._a[right][:2] < self._a[smallest_child][:2]:
+                        smallest_child = right
+
+                # Stop if the parent is already smaller
+                if smallest_child == parent:
+                    break
+
+                # Swap parent and child
+                self._a[parent], self._a[smallest_child] = (
+                    self._a[smallest_child],
+                    self._a[parent]
+                )
+
+                parent = smallest_child
+
+        return (smallest[0], smallest[2])
+
         """Remove and return (priority, item) with the smallest priority.
         Move the last entry to the top, then 'bubble down'.
         Raise IndexError if the heap is empty. O(log n)."""
