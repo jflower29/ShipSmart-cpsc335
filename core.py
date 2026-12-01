@@ -352,7 +352,25 @@ def bfs_reachable(graph, start, blocked_edge=None):
     Return a dict  node -> number of hops from start  for every reachable node
     (start itself has 0). Use collections.deque as the queue. Target: O(V + E).
     """
-    raise NotImplementedError("Part 6: bfs_reachable")
+    visited = {}
+    queue = deque()
+    visited[start] = 0
+    queue.append(start)
+
+    while queue:
+        current = queue.popleft()
+        for neighbor, weight in graph.get(current, []):
+            if blocked_edge is not None:
+                if (current, neighbor) == blocked_edge:
+                    continue
+                if (neighbor, current) == blocked_edge:
+                    continue
+
+            # Visit the neighbor if haven't visited it
+            if neighbor not in visited:
+                visited[neighbor] = visited[current] + 1
+                queue.append(neighbor)
+    return visited
 
 
 def dijkstra(graph, start):
@@ -363,8 +381,31 @@ def dijkstra(graph, start):
       prev[node] : the node just before it on that path (prev[start] = None)
     Only reachable nodes appear in dist and prev. Target: O((V + E) log V).
     """
-    raise NotImplementedError("Part 6: dijkstra")
+    dist = {}
+    prev = {}
+    heap = MinHeap()
 
+    dist[start] = 0
+    prev[start] = None
+    heap.push(0, start)
+    while len(heap) > 0:
+        current_dist, current = heap.pop()
+
+        # Skip outdated entries in the heap
+        if current_dist > dist[current]:
+            continue
+
+        # Check all neighbors
+        for neighbor, weight in graph.get(current, []):
+
+            new_dist = current_dist + weight
+
+            # If shorter path, update it
+            if neighbor not in dist or new_dist < dist[neighbor]:
+                dist[neighbor] = new_dist
+                prev[neighbor] = current
+                heap.push(new_dist, neighbor)
+    return dist, prev
 
 def path_to(prev, target):
     """GIVEN (do not change). Rebuild the path start -> target from prev."""
@@ -388,7 +429,56 @@ def mst_kruskal(nodes, edges):
     in different components. Return (tree_edges, total_cost), tree_edges as
     (u, v, cost) in the order added. Target: O(E log E).
     """
-    raise NotImplementedError("Part 6: mst_kruskal")
+    def get_cost(edge):
+        return edge[2]
+
+    sorted_edges = merge_sort(edges, key=get_cost)
+
+    # Create the union find structures
+    parent = {}
+    rank = {}
+    for node in nodes:
+        parent[node] = node
+        rank[node] = 0
+
+    # Find root of a node
+    def find(node):
+        if parent[node] != node:
+            parent[node] = find(parent[node])
+        return parent[node]
+
+    # Combine two different components
+    def union(u, v):
+        root_u = find(u)
+        root_v = find(v)
+
+        if root_u == root_v:
+            return False
+
+        if rank[root_u] < rank[root_v]:
+            parent[root_u] = root_v
+
+        elif rank[root_u] > rank[root_v]:
+            parent[root_v] = root_u
+
+        else:
+            parent[root_v] = root_u
+            rank[root_u] += 1
+
+        return True
+
+    tree_edges = []
+    total_cost = 0
+
+    # Add edges that don't create a cycle
+    for u, v, cost in sorted_edges:
+        if union(u, v):
+            tree_edges.append((u, v, cost))
+            total_cost += cost
+            if len(tree_edges) == len(nodes) - 1:
+                break
+
+    return tree_edges, total_cost
 
 
 # =====================================================================
