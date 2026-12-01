@@ -45,7 +45,9 @@ Greedy chooses item A, giving it a value of 30, while dynamic programming choose
 ## 7. The NP-hard part
 - Up to how many stops does brute force finish in under 5 seconds on your laptop?
 - In one example, how far was the heuristic from the exact answer?
+  The heuristic route was 10 units longer than the exact route.
 - In 2-3 sentences: why can't we use brute force for 50 stops?
+  50 stops would give too many possible routes which would take a long time, which is why Heuristic is better to find a route faster.  
 
 ## 8. Limitations
 Two limitations of your app or of the simulated data.
@@ -55,6 +57,6 @@ A limitation that appears is that the app uses simulated data and that may not a
 ## 9. Contributions
 Each student writes 2-3 sentences on what they built and tested.
 
-Jorge: 
+Jorge: Student A, contributed with implementing the build index looking at the ID and finding duplicates. The sorting of records and binary search to find any matches. MiniHeap function that has the most urgent item go first. Lastly, the brute force and heuristic tour which tries every possible order of delivery location and finds a good route without checking for every possible arrangement. 
 
 Aidan: For part 4, I implemented a greedy algorithm that selects items based on their value to weight ratio while making sure the total weight doesn't exceed the capacity. On part 5, I added dynamic programming to find the combination of items with the highest possible total value. Finally on part 6, I used BFS to find reachable nodes, dijkstra's algorithm to find the shortest paths, and kruskal's algorithm to find the minimum spanning tree. I tested these algorithms using sample inputs and checked that their outputs matched the results.
