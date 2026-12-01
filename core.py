@@ -187,7 +187,7 @@ class MinHeap:
                 break
 
         """Add an item. Append at the end, then 'bubble up'. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.push")
+
 
     def peek(self):
         if len(self._a) == 0:
@@ -197,7 +197,7 @@ class MinHeap:
 
         """Return (priority, item) with the smallest priority without removing it.
         Raise IndexError if the heap is empty. O(1)."""
-        raise NotImplementedError("Part 3: MinHeap.peek")
+
 
     def pop(self):
         if len(self._a) == 0:
@@ -248,7 +248,7 @@ class MinHeap:
         """Remove and return (priority, item) with the smallest priority.
         Move the last entry to the top, then 'bubble down'.
         Raise IndexError if the heap is empty. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.pop")
+
 
 
 # =====================================================================
@@ -612,7 +612,7 @@ def tour_heuristic(start, stops, dist):
         # Find the closest unvisited location
         for stop in unvisited:
 
-            distance = dist[(current, stop)]
+            distance = dist[current][stop]
 
             if distance < nearest_distance:
                 nearest_distance = distance
@@ -665,7 +665,7 @@ def tour_heuristic(start, stops, dist):
        reversal helps
     Return (order, cost) in the same format as tour_brute_force.
     """
-    raise NotImplementedError("Part 8: tour_heuristic")
+
 
 
 # =====================================================================
