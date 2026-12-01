@@ -9,7 +9,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 - Why we chose this project (2-3 sentences): Both partners in the group discussed what to do for the final project. The Shipsmart project stood out to both partners and they have agreed to take on the responsibility.
 
 ## 2. Links
-- Live app (Streamlit Community Cloud): https://
+- Live app (Streamlit Community Cloud): https://shipsmart-cpsc335-ybscn2jxwbbvqfjrnekbf2.streamlit.app/
 - GitHub repository: https://github.com/jflower29/ShipSmart-cpsc335
 
 ## 3. Self-check result
