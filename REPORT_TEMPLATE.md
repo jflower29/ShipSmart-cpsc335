@@ -57,4 +57,4 @@ Each student writes 2-3 sentences on what they built and tested.
 
 Jorge: 
 
-Aidan: For Part 4, I implemented a greedy algorithm that selects items based on their value to weight ratio while making sure the total weight doesn't exceed the capacity. On Part 5, I added dynamic programming to find the combination of items with the highest possible total value. Finally on Part 6, I used BFS to find reachable nodes, Dijkstra's algorithm to find the shortest paths, and Kruskal's algorithm to find the minimum spanning tree. I tested these algorithms using sample inputs and checked that their outputs matched the results.
+Aidan: For part 4, I implemented a greedy algorithm that selects items based on their value to weight ratio while making sure the total weight doesn't exceed the capacity. On part 5, I added dynamic programming to find the combination of items with the highest possible total value. Finally on part 6, I used BFS to find reachable nodes, dijkstra's algorithm to find the shortest paths, and kruskal's algorithm to find the minimum spanning tree. I tested these algorithms using sample inputs and checked that their outputs matched the results.
