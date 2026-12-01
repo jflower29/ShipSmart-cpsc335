@@ -485,6 +485,57 @@ def mst_kruskal(nodes, edges):
 # PART 7 - String matching                                     (Week 12)
 # =====================================================================
 def kmp_search(text, pattern):
+    # Empty pattern returns no matches
+    if len(pattern) == 0:
+        return []
+
+    # Step 1: Build the LPS array
+    lps = [0] * len(pattern)
+
+    length = 0
+    i = 1
+
+    while i < len(pattern):
+
+        if pattern[i] == pattern[length]:
+            length += 1
+            lps[i] = length
+            i += 1
+
+        else:
+            if length != 0:
+                length = lps[length - 1]
+            else:
+                lps[i] = 0
+                i += 1
+
+    # Step 2: Search the text
+    results = []
+
+    i = 0
+    j = 0
+
+    while i < len(text):
+
+        if text[i] == pattern[j]:
+            i += 1
+            j += 1
+
+        if j == len(pattern):
+            results.append(i - j)
+
+            # Continue searching for overlapping matches
+            j = lps[j - 1]
+
+        elif i < len(text) and text[i] != pattern[j]:
+
+            if j != 0:
+                j = lps[j - 1]
+            else:
+                i += 1
+
+    return results
+
     """Knuth-Morris-Pratt. Return a list of EVERY start index where pattern
     occurs in text, overlapping matches included. Empty pattern -> [].
 
@@ -507,6 +558,71 @@ def tour_cost(order, dist):
 
 
 def tour_brute_force(start, stops, dist):
+    if len(stops) == 0:
+        return ([start], 0)
+
+    # Make a list of locations we still need to visit
+    unvisited = list(stops)
+
+    # Start the route at the starting location
+    order = [start]
+
+    current = start
+
+    # STEP 1: NEAREST NEIGHBOR
+    while len(unvisited) > 0:
+
+        nearest = None
+        nearest_distance = float("inf")
+
+        # Find the closest unvisited location
+        for stop in unvisited:
+
+            distance = dist[(current, stop)]
+
+            if distance < nearest_distance:
+                nearest_distance = distance
+                nearest = stop
+
+        # Visit the nearest location
+        order.append(nearest)
+
+        unvisited.remove(nearest)
+
+        current = nearest
+
+    # STEP 2: 2-OPT IMPROVEMENT
+    improved = True
+
+    while improved:
+
+        improved = False
+
+        best_cost = tour_cost(order, dist)
+
+        # Keep the starting location fixed
+        for i in range(1, len(order) - 1):
+
+            for j in range(i + 1, len(order)):
+
+                # Reverse a section of the route
+                new_order = (
+                    order[:i]
+                    + order[i:j + 1][::-1]
+                    + order[j + 1:]
+                )
+
+                new_cost = tour_cost(new_order, dist)
+
+                # Keep the new route if it is shorter
+                if new_cost < best_cost:
+
+                    order = new_order
+                    best_cost = new_cost
+                    improved = True
+
+    return (order, tour_cost(order, dist))
+
     """EXACT answer: try every order of the stops (itertools.permutations).
 
     Each tour begins at start, visits every stop once, and returns to start.
