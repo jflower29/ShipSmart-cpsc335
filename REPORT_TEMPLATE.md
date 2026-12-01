@@ -19,18 +19,18 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
 |---|---|---|---|
-| 1 | build_index | | |
-| 2 | merge_sort | | |
-| 2 | lower_bound | | |
-| 3 | MinHeap.push / pop | | |
-| 4 | greedy_select | | |
-| 5 | dp_select | | |
-| 6 | bfs_reachable | | |
-| 6 | dijkstra | | |
-| 6 | mst_kruskal | | |
-| 7 | kmp_search | | |
-| 8 | tour_brute_force | | |
-| 8 | tour_heuristic | | |
+| 1 | build_index |O(n)|Loops through the record once|
+| 2 | merge_sort |O(n log n)|Divides the list in half and merges the sorted portions|
+| 2 | lower_bound |O(log n)|Binary search divides in half during each iteration|
+| 3 | MinHeap.push / pop |O(log n)|Item moves up or down from the heap|
+| 4 | greedy_select |O(n log n)|Sorts item by value to weight ratio and checks each item|
+| 5 | dp_select |O(n * e)|Dynamic programming table for each item and capacity value|
+| 6 | bfs_reachable | O(n + e)|Visits each vertex and examines edges|
+| 6 | dijkstra |O((n + e)log n)|Graph edges and uses mini-heap to find closest vertex|
+| 6 | mst_kruskal |O(n log n)|Sorts all edges by cost before using union find to build spanning tree|
+| 7 | kmp_search |O(n + m)|Build LPS array and search the text without repeatedly checking matched characters|
+| 8 | tour_brute_force |O(n! * n)|Check every possible ordering of delivery stops and cost of each route|
+| 8 | tour_heuristic |O(n^3) |Uses the nearest neighbor then check route reversal per improvement pass|
 
 ## 5. Doubling test (Speed report tab)
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
