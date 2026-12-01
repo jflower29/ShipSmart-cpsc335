@@ -561,6 +561,40 @@ def tour_brute_force(start, stops, dist):
     if len(stops) == 0:
         return ([start], 0)
 
+    best_order = None
+    best_cost = float("inf")
+
+    # Try every possible order of stops
+    for arrangement in permutations(stops):
+
+        # Create a route beginning at start
+        order = [start] + list(arrangement)
+
+        # Calculate the total route cost
+        cost = tour_cost(order, dist)
+
+        # Save the cheapest route
+        if cost < best_cost:
+            best_cost = cost
+            best_order = order
+
+    return (best_order, best_cost)
+
+
+    """EXACT answer: try every order of the stops (itertools.permutations).
+
+    Each tour begins at start, visits every stop once, and returns to start.
+    Return (order, cost) where order is a list beginning with start
+    (do not repeat start at the end). If stops is empty return ([start], 0).
+    Target: O(n!) - only for about 9 stops or fewer.
+    """
+    raise NotImplementedError("Part 8: tour_brute_force")
+
+
+def tour_heuristic(start, stops, dist):
+    if len(stops) == 0:
+        return ([start], 0)
+
     # Make a list of locations we still need to visit
     unvisited = list(stops)
 
@@ -623,17 +657,6 @@ def tour_brute_force(start, stops, dist):
 
     return (order, tour_cost(order, dist))
 
-    """EXACT answer: try every order of the stops (itertools.permutations).
-
-    Each tour begins at start, visits every stop once, and returns to start.
-    Return (order, cost) where order is a list beginning with start
-    (do not repeat start at the end). If stops is empty return ([start], 0).
-    Target: O(n!) - only for about 9 stops or fewer.
-    """
-    raise NotImplementedError("Part 8: tour_brute_force")
-
-
-def tour_heuristic(start, stops, dist):
     """FAST answer: nearest neighbor, then 2-opt improvement.
 
     1) nearest neighbor: from start, always go to the closest unvisited stop
