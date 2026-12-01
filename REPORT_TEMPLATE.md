@@ -6,7 +6,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 - Project option: GridRestore / ShipSmart / BloodLink
 - Student A (Parts 1, 2, 3, 7): Jorge Flores
 - Student B (Parts 4, 5, 6): Aidan Barry
-- Why we chose this project (2-3 sentences):
+- Why we chose this project (2-3 sentences): Both partners in the group discussed what to do for the final project. The Shipsmart project stood out to both partners and they have agreed to take on the responsibility.
 
 ## 2. Links
 - Live app (Streamlit Community Cloud): https://
@@ -14,6 +14,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 
 ## 3. Self-check result
 Paste a screenshot of `python check_project.py` (the summary lines).
+<img width="704" height="204" alt="Screenshot 2026-11-30 at 7 48 20 PM" src="https://github.com/user-attachments/assets/6aaf461e-2926-49f6-adaa-b71c17888a5c" />
 
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
@@ -38,6 +39,7 @@ Run the doubling test for TWO functions. For each, paste the table (or a screens
 
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
+Greedy chooses item A, giving it a value of 30, while dynamic programming chooses items B and C. They receive a total value of 50. Greedy makes decisions one item at a time without considering combinations, while DP compares different combinations to find the best overall value. DP gets a better result.
 
 ## 7. The NP-hard part
 - Up to how many stops does brute force finish in under 5 seconds on your laptop?
@@ -46,6 +48,7 @@ Using your app, describe one setting where greedy loses to DP. Give the numbers 
 
 ## 8. Limitations
 Two limitations of your app or of the simulated data.
+A limitation that appears is that the app uses simulated data and that may not accurately represent real world situations. Another is the app would appear slow the more locations or items are added.
 
 ## 9. Contributions
 Each student writes 2-3 sentences on what they built and tested.
