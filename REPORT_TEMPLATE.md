@@ -39,6 +39,7 @@ Run the doubling test for TWO functions. For each, paste the table (or a screens
 
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
+
 Greedy chooses item A, giving it a value of 30, while dynamic programming chooses items B and C. They receive a total value of 50. Greedy makes decisions one item at a time without considering combinations, while DP compares different combinations to find the best overall value. DP gets a better result.
 
 ## 7. The NP-hard part
@@ -48,6 +49,7 @@ Greedy chooses item A, giving it a value of 30, while dynamic programming choose
 
 ## 8. Limitations
 Two limitations of your app or of the simulated data.
+
 A limitation that appears is that the app uses simulated data and that may not accurately represent real world situations. Another is the app would appear slow the more locations or items are added.
 
 ## 9. Contributions
